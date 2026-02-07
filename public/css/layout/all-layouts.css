@@ -7,3 +7,34 @@
 @import 'main.css' layer(main);
 
 @import 'footer.css' layer(footer);
+
+@media print {
+
+    header,
+    nav,
+    footer,
+    .btn,
+    .print-button {
+        display: none;
+    }
+
+    body {
+        background: white;
+        margin: 0;
+        padding: 0;
+    }
+
+    main,
+    .confirmation-page,
+    .confirmation-container {
+        width: 100%;
+        margin: 0;
+        padding: 20px;
+    }
+
+    .section,
+    .ticket-details,
+    .passenger-list {
+        page-break-inside: avoid;
+    }
+}

@@ -22,8 +22,13 @@ const kmToMiles = (km) => {
  * @returns {number} The equivalent amount in US Dollars.
  */
 const yenToUsd = (yen) => {
-    const exchangeRate = 0.0066; // Example rate: 1 Yen = 0.0066 USD
-    return yen * exchangeRate;
+    const exchangeRate = 0.0066; 
+    return (yen * exchangeRate).toFixed(2);
 };
 
-export { generateConfirmationCode, kmToMiles, yenToUsd };
+const formatMonth = (monthNumber) => {
+    const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+    return months[monthNumber - 1] || monthNumber;
+};
+
+export { generateConfirmationCode, kmToMiles, yenToUsd, formatMonth };

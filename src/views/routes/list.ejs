@@ -1,22 +1,26 @@
 <%- include('../partials/header') %>
 <h1><%- title %></h1>
 
-<div id="filters">
-    Search by Region:
-    <select id="region-filter">
-        <option value="all">All Regions</option>
-        <% regions.forEach((region) => { %>
-            <option value="<%= region %>" <%= query.region === region ? 'selected' : '' %>><%= region.charAt(0).toUpperCase() + region.slice(1) %></option>
-        <% }); %>
-    </select>
+<div id="filters" style="display: grid; grid-template-columns: 1fr 1fr;">
+    <div style="text-align: left;">
+        Search by Region:
+        <select id="region-filter">
+            <option value="all">All Regions</option>
+            <% regions.forEach((region) => { %>
+                <option value="<%= region %>" <%= (typeof selectedRegion !== 'undefined' && selectedRegion === region) ? 'selected' : '' %>><%= region.charAt(0).toUpperCase() + region.slice(1) %></option>
+            <% }); %>
+        </select>
+    </div>
 
-    Search by Season:
-    <select id="season-filter">
-        <option value="all">Any Season</option>
-        <% seasons.forEach((season) => { %>
-            <option value="<%= season %>" <%= query.season === season ? 'selected' : '' %>><%= season.charAt(0).toUpperCase() + season.slice(1) %></option>
-        <% }); %>
-    </select>
+    <div style="text-align: right;">
+        Search by Season:
+        <select id="season-filter">
+            <option value="all">Any Season</option>
+            <% seasons.forEach((season) => { %>
+                <option value="<%= season %>" <%= (typeof selectedSeason !== 'undefined' && selectedSeason === season) ? 'selected' : '' %>><%= season.charAt(0).toUpperCase() + season.slice(1) %></option>
+            <% }); %>
+        </select>
+    </div>
 </div>
 
 <div class="routes-grid">
@@ -32,7 +36,7 @@
                     <div class="station-type">From:</div>
                     <div class="station-name"><%= route.startStation %></div>
                 </div>
-                <div class="route-arrow">&#8594;</div>
+                <div class="route-arrow">→</div>
                 <div class="station">
                     <div class="station-type">To:</div>
                     <div class="station-name"><%= route.endStation %></div>
@@ -41,11 +45,11 @@
 
             <div class="route-details">
                 <div class="detail-item">
-                    <span class="detail-icon">&#128337;</span>
+                    <span class="detail-icon">🕑</span>
                     <span><span class="detail-label">Duration:</span> <%= route.duration %></span>
                 </div>
                 <div class="detail-item">
-                    <span class="detail-icon">&#128205;</span>
+                    <span class="detail-icon">📍</span>
                     <span><span class="detail-label">Distance:</span> <%= route.distance %>km</span>
                 </div>
                 <div class="detail-item">
@@ -69,7 +73,7 @@
                 
             <div class="route-actions">
                 <a href="/routes/<%= route.id %>" class="view-details-btn">
-                    View Details &amp; Book &#8594;
+                    View Details &amp; Book →
                 </a>
             </div>
         </div>
