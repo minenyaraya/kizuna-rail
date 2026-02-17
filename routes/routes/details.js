@@ -10,6 +10,6 @@ export default async (req, res) => {
   res.render("routes/details", {
     title: "Route Details",
     details,
-    helpers
+    helpers,
   });
 };
